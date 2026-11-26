@@ -5,8 +5,9 @@ import CarrinhoView from '@/views/CarrinhoView.vue'
 import ContatoView from '@/views/ContatoView.vue'
 import EventosView from '@/views/EventosView.vue'
 
-const routes = [
-  {
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes: [{
     path: '/',
     name: 'Home',
     component: HomeView
@@ -30,12 +31,7 @@ const routes = [
     path: '/carrinho',
     name: 'Carrinho',
     component: CarrinhoView
-  }
-]
-
-const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [],
+  }],
 })
 
 export default router

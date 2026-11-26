@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import SectionHeader from './components/HeaderSection.vue';
+import HeaderSection from './components/HeaderSection.vue';
+import FooterSection from './components/FooterSection.vue'
 </script>
 
 <template>
-  <SectionHeader />
+  <HeaderSection />
   <main>
-    
+    <RouterView />
   </main>
+  <FooterSection />
 </template>
 
 <style scoped></style>

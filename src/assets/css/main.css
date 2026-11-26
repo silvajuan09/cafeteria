@@ -2,15 +2,15 @@
     margin: 0;
     padding: 0;
 }
-header{
-    display: flex;
+main{
+    background-color: #E9E5DB;
 }
-ul{
-    text-decoration: none;
+nav{
+    background-color: #472820;
+    border-radius: 2rem;
 }
-li{
-    list-style-type: none;
-}
-a{
-    text-decoration: none;
+footer{
+    background-color: #472820;
+    color: #FFFFFF;
+    padding: 5rem;
 }
