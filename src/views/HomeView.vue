@@ -66,7 +66,7 @@ const produtos = ref([
 
 <style scoped>
 main{
-    width: 70%;
+    width: 100%;
     max-width: 1500px;
     margin: 0 auto;
 }
