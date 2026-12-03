@@ -81,7 +81,7 @@ h2{
     padding-top: 1rem;
 }
 p{
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     padding-bottom: 3rem;
 }
 h3{

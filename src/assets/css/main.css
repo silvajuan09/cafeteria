@@ -2,8 +2,10 @@
     margin: 0;
     padding: 0;
 }
-main{
+body{
     background-color: #E9E5DB;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 100;
 }
 nav{
     background-color: #472820;
@@ -23,7 +25,3 @@ footer{
   font-display: swap;
 }
 
-body {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 100;
-}
