@@ -5,6 +5,7 @@
 main{
     width: 50%;
     margin: 0 auto;
+    min-height: 40rem;
 }
 body{
     background-color: #E9E5DB;

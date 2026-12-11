@@ -1,42 +1,26 @@
 <script setup>
 import { useCarrinhoStore } from '@/stores/useCarrinhoStore'
-import cafe_gelado from '@/images/cafe_gelado.png'
-import bólos_chocolate from '@/images/bólos_chocolate.png'
-import cappuccino from '@/images/cappuccino.png'
-import croissant from '@/images/images.png'
+import { useCardapioStore } from '@/stores/useCardapioStore'
+import { storeToRefs } from 'pinia'
 
 import CardPadrao from '@/components/CardPadrao.vue';
-import { ref } from 'vue';
 
-
-const produtos = ref([
-    {
-        id: 1,
-        name: 'Café Gelado',
-        image: cafe_gelado,
-        price: 12
-    },
-    {
-        id: 2,
-        name: 'Cappuccino',
-        image: cappuccino,
-        price: 10
-    },
-    {
-        id: 3,
-        name: 'Bolo de chocolate',
-        image: bólos_chocolate,
-        price: 15
-    },
-    {
-        id: 4,
-        name: 'Croissant',
-        image: croissant,
-        price: 15
-    }
-])
-
+const cardapio = useCardapioStore()
 const carrinho = useCarrinhoStore()
+
+const {
+    categorias,
+    categoriaSelecionada,
+    termoBusca,
+    produtosFiltrados
+} = storeToRefs(cardapio)
+
+function formatarPreco(preco) {
+    return preco.toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+    })
+}
 
 function adicionarAoCarrinho(produto) {
     carrinho.adicionarProduto(produto)
@@ -48,44 +32,41 @@ function adicionarAoCarrinho(produto) {
         <h2>Cardápio</h2>
         <p>Explore nosso cardápio, conheça nossas delícias e escolha seus favoritos para aproveitar!</p>
 
-        <h3>Cafés</h3>
+        <!-- Campo de pesquisa -->
+        <input
+            v-model="termoBusca"
+            type="text"
+            placeholder="Pesquisar produto..."
+        >
+
+        <!-- Categorias -->
+        <div class="categorias">
+            <button
+                v-for="categoria in categorias"
+                :key="categoria"
+                @click="cardapio.selecionarCategoria(categoria)"
+                :class="{ selecionada: categoriaSelecionada === categoria }"
+            >
+                {{ categoria }}
+            </button>
+        </div>
+
+        <!-- Produtos -->
         <section>
-            <CardPadrao v-for="item in produtos" :key="item.id"
+            <CardPadrao
+                v-for="item in produtosFiltrados"
+                :key="item.id"
                 :imagem="item.image"
                 :titulo="item.name"
-                :preco="item.price.toLocaleString('pt-BR', {
-                    style: 'currency',
-                    currency: 'BRL'
-                })"
+                :preco="formatarPreco(item.price)"
                 @adicionar="adicionarAoCarrinho(item)"
             />
         </section>
 
-        <h3>Chá</h3>
-        <section>
-            <CardPadrao v-for="item in produtos" :key="item.id"
-                :imagem="item.image"
-                :titulo="item.name"
-                :preco="item.price.toLocaleString('pt-BR', {
-                    style: 'currency',
-                    currency: 'BRL'
-                })"
-                @adicionar="adicionarAoCarrinho(item)"
-            />
-        </section>
-
-        <h3>Bolos</h3>
-        <section>
-            <CardPadrao v-for="item in produtos" :key="item.id"
-                :imagem="item.image"
-                :titulo="item.name"
-                :preco="item.price.toLocaleString('pt-BR', {
-                    style: 'currency',
-                    currency: 'BRL'
-                })"
-                @adicionar="adicionarAoCarrinho(item)"
-            />
-        </section>
+        <!-- Mensagem quando não houver resultados -->
+        <p v-if="produtosFiltrados.length === 0">
+            Nenhum produto encontrado
+        </p>
     </main>
     
 </template>

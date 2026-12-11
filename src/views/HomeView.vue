@@ -1,40 +1,28 @@
 <script setup>
 import cafe_principal from '@/images/cafe_principal.png'
-import cafe_gelado from '@/images/cafe_gelado.png'
-import bólos_chocolate from '@/images/bólos_chocolate.png'
-import cappuccino from '@/images/cappuccino.png'
-import croissant from '@/images/images.png'
 
 import CardPadrao from '@/components/CardPadrao.vue';
-import { ref } from 'vue';
+
+import { useCardapioStore } from '@/stores/useCardapioStore'
+import { useCarrinhoStore } from '@/stores/useCarrinhoStore'
+import { storeToRefs } from 'pinia'
 
 
-const produtos = ref([
-    {
-        id: 1,
-        name: 'Café Gelado',
-        image: cafe_gelado,
-        price: 'R$ 12,00'
-    },
-    {
-        id: 2,
-        name: 'Cappuccino',
-        image: cappuccino,
-        price: 'R$ 10,00'
-    },
-    {
-        id: 3,
-        name: 'Bolo de chocolate',
-        image: bólos_chocolate,
-        price: 'R$ 15,00'
-    },
-    {
-        id: 4,
-        name: 'Croissant',
-        image: croissant,
-        price: 'R$ 15,00'
-    }
-])
+const cardapio = useCardapioStore()
+const carrinho = useCarrinhoStore()
+
+const { produtos } = storeToRefs(cardapio)
+
+function formatarPreco(preco) {
+    return preco.toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+    })
+}
+
+function adicionarAoCarrinho(produto) {
+    carrinho.adicionarProduto(produto)
+}
 </script>
 
 <template>
@@ -55,10 +43,13 @@ const produtos = ref([
     
         <h2>Destaques</h2>
         <section class="destaques">
-            <CardPadrao v-for="item in produtos" :key="item.id"
-            :imagem="item.image"
-            :titulo="item.name"
-            :preco="item.price"
+            <CardPadrao
+                v-for="item in produtos"
+                :key="item.id"
+                :imagem="item.image"
+                :titulo="item.name"
+                :preco="formatarPreco(item.price)"
+                @adicionar="adicionarAoCarrinho(item)"
             />
         </section>
     </main>
