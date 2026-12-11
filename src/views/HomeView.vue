@@ -26,15 +26,12 @@ function adicionarAoCarrinho(produto) {
 </script>
 
 <template>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://gstatic.com" crossorigin>
-        <link href="https://googleapis.com" rel="stylesheet">
     <main>
         <section>
             <div id="txt_princ">
                 <h1>Mais que café, boas <b>experiências</b></h1>
                 <p>Sabor, aconchego e momentos especiais em um só lugar!</p>
-                <button><router-link to="/cardapio">Ver nosso cardápio</router-link></button>
+                <router-link to="/cardapio" class="botao">Ver nosso cardápio</router-link>
             </div>
             <div>
                 <img :src="cafe_principal" alt="">
@@ -44,20 +41,20 @@ function adicionarAoCarrinho(produto) {
         <h2>Destaques</h2>
         <section class="destaques">
             <CardPadrao
-                v-for="item in produtos"
-                :key="item.id"
-                :imagem="item.image"
-                :titulo="item.name"
-                :preco="formatarPreco(item.price)"
-                @adicionar="adicionarAoCarrinho(item)"
-            />
+            v-for="item in produtos"
+            :key="item.id"
+            :imagem="item.image"
+            :titulo="item.name"
+            :preco="formatarPreco(item.price)"
+            @adicionar="adicionarAoCarrinho(item)"
+        />
         </section>
     </main>
 </template>
 
 <style scoped>
 main{
-    width: 120%;
+    width: 114%;
     margin: 0 auto;
 }
 h1{
@@ -70,12 +67,12 @@ h2{
 p{
     font-size: 150%;
 }
-button{
-    font-size: 100%;
+.botao{
+    display: inline-block;
     margin-top: 1rem;
     background-color: #472820;
     border: none;
-    border-radius: 2rem;
+    border-radius: 1rem;
     padding: 1rem;
 }
 #txt_princ{
@@ -102,5 +99,8 @@ section img{
 }
 .destaques{
     background-color: #E9E5DB;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
 }
 </style>

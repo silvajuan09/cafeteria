@@ -40,7 +40,7 @@ function formatarPreco(preco) {
 
     </section>
 
-    <section v-else>
+    <section v-else class="else">
         <h3>Seu carrinho está vazio!</h3>
         <p>Adicione alguns produtos do nosso cardápio.</p>
     </section>
@@ -65,7 +65,7 @@ button {
     padding: 0.8rem 1.3rem;
     border: none;
     border-radius: 0.7rem;
-    background-color: #482820;
+    background-color: #472820;
     color: white;
     font-size: 1.1rem;
     cursor: pointer;
@@ -73,5 +73,13 @@ button {
 }
 button:hover {
     background-color: #684033;
+}
+.else{
+    background-color: #472820;
+    width: 50%;
+    color: white;
+    border-radius: 1rem;
+    padding: 1rem;
+    font-size: 1.2rem;
 }
 </style>

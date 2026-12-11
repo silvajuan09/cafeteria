@@ -64,8 +64,8 @@ function adicionarAoCarrinho(produto) {
         </section>
 
         <!-- Mensagem quando não houver resultados -->
-        <p v-if="produtosFiltrados.length === 0">
-            Nenhum produto encontrado
+        <p v-if="produtosFiltrados.length === 0" class="aviso">
+            Nenhum produto encontrado!
         </p>
     </main>
     
@@ -76,7 +76,6 @@ main{
     width: 110%;
     margin: 0 auto;
 }
-
 h2{
     font-size: 3.5rem;
     padding-top: 1rem;
@@ -89,9 +88,36 @@ h3{
     font-size: 2rem;
 }
 section{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+input{
+    border: none;
+    border-radius: 1.5rem;
+    padding: 1rem;
+}
+.categorias {
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+.categorias button{
+    background-color: #472820;
+    color: white;
+    border: none;
+    border-radius: 1.5rem;
+    padding: 1rem;
+    cursor: pointer;
+}
+.aviso{
+    margin: 5rem 0;
+    background-color: #472820;
+    color: white;
+    width: 35%;
+    border-radius: 1rem;
+    padding: 1rem;
 }
 </style>

@@ -38,8 +38,8 @@ div.card {
     border-radius: 2rem;
     background-color: #ffffff;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    margin: 1rem;
     padding-bottom: 1rem;
+    width: 100%;
 }
 div.info{
     display: flex;
