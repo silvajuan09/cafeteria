@@ -66,13 +66,15 @@ const produtos = ref([
 
 <style scoped>
 main{
-    width: 100%;
-    max-width: 1500px;
+    width: 120%;
     margin: 0 auto;
 }
 h1{
     font-weight: normal;
     font-size:300%;
+}
+h2{
+    font-size: 2.2rem;
 }
 p{
     font-size: 150%;
@@ -81,6 +83,7 @@ button{
     font-size: 100%;
     margin-top: 1rem;
     background-color: #472820;
+    border: none;
     border-radius: 2rem;
     padding: 1rem;
 }

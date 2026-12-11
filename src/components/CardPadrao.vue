@@ -11,13 +11,24 @@ defineProps({
         type: String
     }
 })
+
+const emit = defineEmits(['adicionar'])
+// defineEmits: o componente pode emitir um evento chamado 'adicionar'
+// emit('adicionar'): dispara o evento quando o botão é clicado
+// permite que a página 'escute' o evento e chame a função da Store
 </script>
 
 <template>
     <div class="card">
         <img v-if="imagem" :src="imagem" alt="">
-        <h3>{{ titulo }}</h3>
-        <h3>{{ preco }}</h3>
+        <div class="info">
+            <div class="texto">
+                <h3>{{ titulo }}</h3>
+                <h3>{{ preco }}</h3>
+            </div>
+
+            <button @click="emit('adicionar')">+</button>
+        </div>
     </div>
 </template>
 
@@ -29,6 +40,12 @@ div.card {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     margin: 1rem;
     padding-bottom: 1rem;
+}
+div.info{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-height: 3rem;
 }
 div img {
     width: 100%;
@@ -46,5 +63,20 @@ div.card p {
     margin: 8px;
     font-size: 0.9rem;
     color: #444444;
+}
+div.card button {
+    margin: 1rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 1rem;
+    background-color: #482820;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+
+}
+
+div.card button:hover {
+    background-color: #684033;
 }
 </style>
